@@ -1,0 +1,39 @@
+
+/* HOME */
+
+.home {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 20px;
+  background-color: #f5f5f5;
+}
+
+.home h1 {
+  font-size: 60px;
+  color: #333;
+  margin: 0;
+  font-weight: bold
+}
+.home img{
+  width: 350px;
+  height: 350px;
+  filter: drop-shadow(3px 5px 5px rgba(0, 0, 0, 0.3));
+}
+
+.boton-home {
+  background-color: #e63946;
+  color: white;
+  padding: 12px 25px;
+  border-radius: 8px;
+  text-decoration: none;
+  font-weight: bold;
+  transition: background-color 0.3s;
+}
+
+.boton-home:hover {
+  background-color: #bd2634;
+}
+
