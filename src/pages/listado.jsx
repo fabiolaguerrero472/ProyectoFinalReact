@@ -42,23 +42,25 @@ function PokemonList() {
     : filteredPokemons.slice(0, 20);
 
   return (
-    <div>
+    <div className="listado">
 
       <h1>Pokédex</h1>
+      <Link  to="/">
+        <button className="boton-regresar">
+          Home Pokedex
+        </button>
+      </Link>
 
       <input
+        className="buscador"
         type="text"
         placeholder="Buscar Pokémon..."
         value={search}
         onChange={(e) => setSearch(e.target.value)}
       />
-      <Link to="/">
-        <button >
-          ← Regresar a la Pokédex
-        </button>
-      </Link>
+      
 
-      <div>
+      <div className="filtros">
 
         <button onClick={() => setSelectedType("all")}>
           Todos
@@ -98,7 +100,8 @@ function PokemonList() {
 
       </div>
 
-      {displayedPokemons.map((pokemon) => {
+      <div className="pokemon-grid">
+        {displayedPokemons.map((pokemon) => {
 
         const id = pokemon.id;
 
@@ -106,7 +109,7 @@ function PokemonList() {
           <Link
             key={pokemon.name}
             to={`/pokemon/${id}`}
-          >
+            className="pokemon-item">
             <div>
 
               <img
@@ -120,7 +123,8 @@ function PokemonList() {
         );
 
       })}
-
+      </div>
+    
       {search && filteredPokemons.length === 0 && (
         <p>No se encontraron Pokémon.</p>
       )}

@@ -11,7 +11,7 @@
   background-color: #f5f5f5;
 }
 
-.home h1 {
+.home h1,.listado h1 {
   font-size: 60px;
   color: #333;
   margin: 0;
@@ -37,3 +37,100 @@
   background-color: #bd2634;
 }
 
+
+/* LISTADO DE POKEMON */
+
+.listado {
+  min-height: 100vh;
+  background-color: #f5f5f5;
+  padding: 30px;
+  text-align: center;
+}
+
+.listado h1 {
+  font-size: 45px;
+  color: #333;
+  margin-bottom: 25px;
+}
+
+/* BUSCADOR */
+
+.buscador {
+  padding: 12px;
+  width: 280px;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  font-size: 16px;
+}
+
+/* BOTON REGRESAR */
+
+.regresar {
+  display: block;
+  width: fit-content;
+  margin: 15px auto;
+  color: #e63946;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+/* FILTROS */
+
+.filtros {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 25px 0;
+}
+
+.filtros button {
+  padding: 9px 16px;
+  border: none;
+  border-radius: 20px;
+  background-color: #5f69ee;
+  color: white;
+}
+
+.filtros button:hover {
+  background-color: #bd2634;
+}
+
+/* CUADRICULA */
+
+.pokemon-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 25px;
+  max-width: 1000px;
+  margin: 30px auto;
+}
+
+.pokemon-item {
+  color: #000000;
+  text-decoration: none;
+  cursor: default;
+}
+
+
+.buscador {
+  width: 300px;
+  padding: 12px 15px;
+  border-radius: 25px;
+  font-size: 15px;
+  background-color: white;
+  outline: none;
+  margin-left: 20px;
+}
+
+.boton-regresar {
+  padding: 9px 16px;
+  border: none;
+  border-radius: 20px;
+  background-color: #5f69ee;
+  color: white;
+}
+
+.boton-regresar:hover {
+  background-color: #bd2634;
+}

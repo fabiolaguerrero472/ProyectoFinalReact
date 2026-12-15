@@ -55,7 +55,7 @@ function PokemonDetail() {
         ))}
       </ul>
       <Link to="/pokemons">
-      <button onClick={() => navigate(-1)}>
+      <button>
         ← Regresar a la Pokédex
       </button>
     </Link>
