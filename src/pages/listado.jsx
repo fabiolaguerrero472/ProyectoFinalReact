@@ -39,7 +39,7 @@ function PokemonList() {
 
   const displayedPokemons = search || selectedType !== "all"
     ? filteredPokemons
-    : filteredPokemons.slice(0, 20);
+    : filteredPokemons.slice(0, 15);
 
   return (
     <div className="listado">
