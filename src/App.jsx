@@ -4,6 +4,7 @@ import { BrowserRouter, Routes, Route } from "react-router-dom";
 import Home from "./pages/home";
 import PokemonList from "./pages/listado";
 import PokemonDetail from "./pages/detalle";
+import Favoritos from "./pages/favoritos";
 
 function App() {
   return (
@@ -20,6 +21,8 @@ function App() {
           path="/pokemon/:id"
           element={<PokemonDetail />}
         />
+
+        <Route path="/favoritos" element={<Favoritos />} />
       </Routes>
     </BrowserRouter>
   );

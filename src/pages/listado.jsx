@@ -7,6 +7,9 @@ function PokemonList() {
   const [pokemons, setPokemons] = useState([]);
   const [search, setSearch] = useState("");
   const [selectedType, setSelectedType] = useState("all");
+  const [favoritos, setFavoritos] = useState(() => {
+    return JSON.parse(localStorage.getItem("favoritos")) || [];
+  });
 
   useEffect(() => {
 
@@ -25,6 +28,28 @@ function PokemonList() {
       });
 
   }, []);
+
+  const agregarFavorito = (pokemon) => {
+
+    const existe = favoritos.some(
+      favorito => favorito.id === pokemon.id
+    );
+
+    if (existe) {
+      return;
+    }
+
+    const nuevosFavoritos = [...favoritos, pokemon];
+
+    setFavoritos(nuevosFavoritos);
+
+    localStorage.setItem(
+      "favoritos",
+      JSON.stringify(nuevosFavoritos)
+    );
+
+  };
+
 
   const filteredPokemons = pokemons.filter(pokemon => {
 
@@ -54,11 +79,13 @@ function PokemonList() {
       <input
         className="buscador"
         type="text"
-        placeholder="Buscar Pokémon..."
+        placeholder="Buscar Pokémon"
         value={search}
         onChange={(e) => setSearch(e.target.value)}
       />
-      
+      <Link to="/favoritos" className="boton-fav">
+        Mis Favoritos
+      </Link>
 
       <div className="filtros">
 
@@ -101,29 +128,37 @@ function PokemonList() {
       </div>
 
       <div className="pokemon-grid">
-        {displayedPokemons.map((pokemon) => {
 
-        const id = pokemon.id;
+      {displayedPokemons.map((pokemon) => (
 
-        return (
-          <Link
-            key={pokemon.name}
-            to={`/pokemon/${id}`}
-            className="pokemon-item">
-            <div>
+        <div className="pokemon-item" key={pokemon.id}>
 
-              <img
-                src={pokemon.sprites.front_default}
-                alt={pokemon.name}
-              />
+          <Link to={`/pokemon/${pokemon.id}`}>
 
-              <h3>{pokemon.name}</h3>
-            </div>
+            <img
+              src={pokemon.sprites.front_default}
+              alt={pokemon.name}
+            />
+
+            <h3>{pokemon.name}</h3>
+
           </Link>
-        );
 
-      })}
-      </div>
+          <button
+            className={`boton-favorito ${
+              favoritos.some(f => f.id === pokemon.id) ? "agregado" : ""
+            }`}
+            onClick={() => agregarFavorito(pokemon)}>
+            {favoritos.some(f => f.id === pokemon.id)
+              ? "♥ Agregado"
+              : "♡ Favorito"}
+          </button>
+
+        </div>
+
+  ))}
+
+</div>
     
       {search && filteredPokemons.length === 0 && (
         <p>No se encontraron Pokémon.</p>

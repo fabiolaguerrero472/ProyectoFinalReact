@@ -8,6 +8,10 @@ function Home() {
       <Link to="/pokemons" className="boton-home">
         Ver Pokémon
       </Link>
+
+      <Link to="/favoritos" className="boton-home2">
+        Mis Favoritos
+      </Link>
     </div>
   );
 }

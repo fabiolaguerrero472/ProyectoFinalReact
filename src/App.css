@@ -22,7 +22,7 @@
   filter: drop-shadow(3px 5px 5px rgba(0, 0, 0, 0.3));
 }
 
-.boton-home {
+.boton-home, .boton-home2  {
   background-color: #e63946;
   color: white;
   padding: 12px 25px;
@@ -36,9 +36,6 @@
   background-color: #bd2634;
 }
 
-
-/* LISTADO DE POKEMON */
-
 .listado {
   min-height: 100vh;
   background-color: #f5f5f5;
@@ -51,29 +48,6 @@
   color: #333;
   margin-bottom: 25px;
 }
-
-/* BUSCADOR */
-
-.buscador {
-  padding: 12px;
-  width: 280px;
-  border: 1px solid #ccc;
-  border-radius: 8px;
-  font-size: 16px;
-}
-
-/* BOTON REGRESAR */
-
-.regresar {
-  display: block;
-  width: fit-content;
-  margin: 15px auto;
-  color: #e63946;
-  text-decoration: none;
-  font-weight: bold;
-}
-
-/* FILTROS */
 
 .filtros {
   display: flex;
@@ -94,8 +68,6 @@
 .filtros button:hover {
   background-color: #bd2634;
 }
-
-/* CUADRICULA */
 
 .pokemon-grid {
   display: grid;
@@ -125,17 +97,21 @@
   padding: 12px 15px;
   border-radius: 25px;
   font-size: 15px;
+  border: 1px solid #ccc;
   background-color: white;
   outline: none;
   margin-left: 20px;
 }
 
-.boton-regresar {
+.boton-regresar, .boton-fav {
   padding: 9px 16px;
   border: none;
+  font-size: 15px;
+  text-decoration: none;
   border-radius: 20px;
   background-color: #5f69ee;
   color: white;
+  margin-left: 10px;
 }
 
 .boton-regresar2 {
@@ -151,7 +127,6 @@
   background-color: #bd2634;
 }
 
-/* DETALLE */
 
 .detalle {
   min-height: 100vh;
@@ -171,7 +146,6 @@
   border: 1px solid #ddd;
 }
 
-/* NOMBRE */
 
 .pokemon-detalle h1 {
   font-size: 40px;
@@ -180,14 +154,11 @@
   margin-top: 10px;
 }
 
-/* IMAGEN */
-
 .imagen-detalle {
   width: 250px;
   height: 250px;
 }
 
-/* INFORMACION */
 
 .informacion {
   display: flex;
@@ -203,7 +174,6 @@
   font-size: 17px;
   color: #555;
 }
-/* TIPOS */
 
 .pokemon-detalle h2 {
   color: #333;
@@ -222,4 +192,60 @@
   margin: 3px;
   border-radius: 20px;
   font-size: 14px;
+}
+
+.favoritos {
+  text-align: center;
+  padding: 30px;
+}
+
+.notas {
+  max-width: 600px;
+  margin: 40px auto;
+  padding: 20px;
+  background: #f5f5f5;
+  border-radius: 12px;
+}
+
+.notas button,
+.favoritos button {
+  margin: 10px;
+  padding: 10px 18px;
+  border: none;
+  border-radius: 6px;
+  background: #e63946;
+  color: white;
+  cursor: pointer;
+}
+
+.notas button:hover,
+.favoritos button:hover {
+  background: #bd2634;
+}
+
+.boton-favorito {
+  background-color: #fff;
+  color: #e63946;
+  border: 2px solid #e63946;
+  border-radius: 20px;
+  padding: 8px 18px;
+  font-size: 14px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.boton-favorito:hover {
+  background-color: #e63946;
+  color: white;
+}
+
+.boton-favorito.agregado {
+  background-color: #e63946;
+  color: white;
+}
+
+.boton-favorito.agregado:hover {
+  background-color: #bd2634;
+  border-color: #bd2634;
 }
